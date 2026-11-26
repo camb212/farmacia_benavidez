@@ -1,0 +1,12 @@
+# app/main.py — agrega el import y el include_router
+from fastapi import FastAPI
+
+from app.medicamento import router          # ← nuevo
+
+app = FastAPI(title="API de Medicamento", version="1.0.0")
+app.include_router(router)               # ← nuevo
+
+
+@app.get("/")
+def raiz() -> dict:
+    return {"api": "medicamento", "docs": "/docs"}
